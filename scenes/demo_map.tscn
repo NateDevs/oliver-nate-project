@@ -50,6 +50,11 @@ position = Vector2(-2.9802322e-08, 54.999996)
 scale = Vector2(2.0546877, 0.20703125)
 texture = ExtResource("1_rj4tu")
 
+[node name="Icon2" type="Sprite2D" parent="." unique_id=312339972]
+position = Vector2(-1.9999999, 27.000002)
+scale = Vector2(2.0546877, 0.20703125)
+texture = ExtResource("1_rj4tu")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1371896704]
 sprite_frames = SubResource("SpriteFrames_wyhd7")
 animation = &"idle"
