@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://r2g7tnsa4a1w"]
+
+[ext_resource type="Texture2D" uid="uid://b6n8dsd1f8iae" path="res://icon.svg" id="1_rj4tu"]
+[ext_resource type="Texture2D" uid="uid://bn4ju8jf8had2" path="res://assets/2D Resources/characters/DinoSprites - doux.png" id="2_wnmds"]
+[ext_resource type="FontFile" uid="uid://c4hvl7f771rgv" path="res://assets/2D Resources/fonts/PixelOperator8.ttf" id="3_wnmds"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1gkp"]
+atlas = ExtResource("2_wnmds")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h56em"]
+atlas = ExtResource("2_wnmds")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wit4x"]
+atlas = ExtResource("2_wnmds")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yffrm"]
+atlas = ExtResource("2_wnmds")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wyhd7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1gkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h56em")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wit4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yffrm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k1gkp"]
+font = ExtResource("3_wnmds")
+
+[node name="DemoMap" type="Node2D" unique_id=2085734668]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=953159632]
+position = Vector2(-2.9802322e-08, 54.999996)
+scale = Vector2(2.0546877, 0.20703125)
+texture = ExtResource("1_rj4tu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1371896704]
+sprite_frames = SubResource("SpriteFrames_wyhd7")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2003667006]
+zoom = Vector2(4, 4)
+
+[node name="Label" type="Label" parent="." unique_id=1403835386]
+offset_left = -76.0
+offset_top = -60.0
+offset_right = 201.0
+offset_bottom = -21.0
+text = "Nate Oliver"
+label_settings = SubResource("LabelSettings_k1gkp")
