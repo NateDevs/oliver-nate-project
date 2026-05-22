@@ -54,6 +54,3 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=307972090]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_fjrip")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=802426919]
-zoom = Vector2(3.5, 3.5)
