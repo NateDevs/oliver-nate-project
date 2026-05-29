@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://br0aqia8hyrwy"]
+
+[ext_resource type="Script" uid="uid://r8egbq76j3wu" path="res://scripts/simple_enemy.gd" id="1_n560y"]
+[ext_resource type="Texture2D" uid="uid://bwwn0dr2xjvwr" path="res://assets/2D Resources/enemies/Green Slime Spritesheet.png" id="1_yj1vg"]
+[ext_resource type="PackedScene" uid="uid://6s1esr2ex8ku" path="res://scenes/killbox.tscn" id="2_51u20"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51u20"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n560y"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lp5w"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aadjo"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(96, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj7hw"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xw7n4"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqnju"]
+atlas = ExtResource("1_yj1vg")
+region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nphs4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51u20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n560y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lp5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aadjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj7hw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xw7n4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqnju")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n560y"]
+size = Vector2(10, 7)
+
+[node name="Green Slime Enemy" type="Node2D" unique_id=175708900]
+script = ExtResource("1_n560y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1687076695]
+sprite_frames = SubResource("SpriteFrames_nphs4")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=215086083]
+position = Vector2(0, 3)
+target_position = Vector2(-9, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1251046183]
+position = Vector2(0, 3)
+target_position = Vector2(9, 0)
+
+[node name="Killbox" parent="." unique_id=457746857 instance=ExtResource("2_51u20")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killbox" unique_id=1384936697]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_n560y")

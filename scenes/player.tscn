@@ -43,7 +43,8 @@ animations = [{
 radius = 4.0
 height = 16.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1449215103]
+[node name="Player" type="CharacterBody2D" unique_id=1449215103 groups=["Player"]]
+collision_layer = 4
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1503646973]

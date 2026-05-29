@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://6s1esr2ex8ku"]
+
+[ext_resource type="Script" uid="uid://b3wdbnbi201pu" path="res://scripts/killbox.gd" id="1_hsvkp"]
+
+[node name="Killbox" type="Area2D" unique_id=457746857]
+collision_mask = 4
+script = ExtResource("1_hsvkp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
