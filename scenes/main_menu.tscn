@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cu2mwca1ipwod"]
+
+[ext_resource type="Script" uid="uid://ducfigys4iv7s" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://bn7r676vchy04" path="res://assets/2D Resources/tilesets/back.png" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://bx3v4nv0b3abc" path="res://assets/2D Resources/fonts/PixelOperator8-Bold.ttf" id="2_bqqt6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wu84c"]
+font = ExtResource("2_bqqt6")
+font_size = 120
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main Menu" type="Control" unique_id=205889082]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bqqt6")
+
+[node name="BG Image" type="TextureRect" parent="." unique_id=1128040970]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ekxnf")
+
+[node name="Menu Container" type="VBoxContainer" parent="." unique_id=476571419]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = 261.0
+offset_right = 250.0
+offset_bottom = -143.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 17
+
+[node name="Title" type="Label" parent="Menu Container" unique_id=529556605]
+layout_mode = 2
+text = "Game"
+label_settings = SubResource("LabelSettings_wu84c")
+horizontal_alignment = 1
+
+[node name="Play Button" type="Button" parent="Menu Container" unique_id=451548277]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 100
+text = "PLAY"
+
+[node name="Options Button" type="Button" parent="Menu Container" unique_id=2047820189]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 100
+text = "OPTIONS"
+
+[node name="Quit Button" type="Button" parent="Menu Container" unique_id=1434451464]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 100
+text = "QUIT"
+
+[connection signal="pressed" from="Menu Container/Play Button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Menu Container/Quit Button" to="." method="_on_quit_button_pressed"]

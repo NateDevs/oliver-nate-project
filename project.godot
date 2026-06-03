@@ -15,6 +15,10 @@ run/main_scene="uid://btbxn65lo42rk"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+BGM="*uid://iw4ss5kt6x7d"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2

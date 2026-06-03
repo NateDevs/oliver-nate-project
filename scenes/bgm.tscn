@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://iw4ss5kt6x7d"]
+
+[ext_resource type="AudioStream" uid="uid://cm8qdo57011dg" path="res://assets/2D Resources/music/time_for_adventure.mp3" id="1_q5y64"]
+
+[node name="BGM" type="AudioStreamPlayer" unique_id=12018810]
+stream = ExtResource("1_q5y64")
+autoplay = true
+bus = &"BGM"

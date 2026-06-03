@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bd14j2oq65d5w" path="res://scripts/coin.gd" id="1_i64fm"]
 [ext_resource type="Texture2D" uid="uid://0rxv1otwahss" path="res://assets/2D Resources/items/coin.png" id="1_rwqht"]
+[ext_resource type="AudioStream" uid="uid://06jousteto1u" path="res://assets/2D Resources/sounds/sfx_coin.ogg" id="3_11l1o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i64fm"]
 radius = 8.0
@@ -113,6 +114,10 @@ autoplay = "default"
 [node name="SpeedBuffTimer" type="Timer" parent="." unique_id=575643776]
 wait_time = 2.0
 one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1566667593]
+stream = ExtResource("3_11l1o")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="SpeedBuffTimer" to="." method="_on_speed_buff_timer_timeout"]
